@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LaunchPad Kids - Turn Your Classroom Into a Real Business Incubator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple: #7c3aed;
+            --purple-dark: #5b21b6;
+            --orange: #f97316;
+            --orange-light: #ffedd5;
+            --mint: #10b981;
+            --mint-light: #d1fae5;
+            --blue: #3b82f6;
+            --blue-light: #dbeafe;
+            --yellow: #fbbf24;
+            --pink: #ec4899;
+            --dark: #1f2937;
+            --gray: #6b7280;
+            --light: #f9fafb;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(249, 250, 251, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--purple);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            font-size: 1.75rem;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .blob-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--purple);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--orange);
+            bottom: -50px;
+            left: -50px;
+            animation-delay: 2s;
+        }
+
+        .blob-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--mint);
+            top: 50%;
+            left: 30%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.05); }
+            66% { transform: translate(-20px, 20px) scale(0.95); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .handwritten {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--orange);
+            transform: rotate(-3deg);
+            display: inline-block;
+            margin-bottom: 16px;
+            animation: wiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(-1deg); }
+        }
+
+        h1 {
+            font-size: clamp(2.25rem, 5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        h1 .highlight {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 36px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Form */
+        .signup-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .signup-form input[type="email"] {
+            width: 320px;
+            max-width: 100%;
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 2px solid #e5e7eb;
+            border-radius: 100px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .signup-form input[type="email"]:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
+        }
+
+        .signup-form button {
+            padding: 16px 36px;
+            font-size: 1rem;
+            font-family: inherit;
+            font-weight: 700;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+            border: none;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+        }
+
+        .signup-form button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+        }
+
+        .form-note {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        /* Emojis Row */
+        .emoji-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 48px;
+            font-size: 2.5rem;
+        }
+
+        .emoji-row span {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .emoji-row span:nth-child(2) { animation-delay: 0.2s; }
+        .emoji-row span:nth-child(3) { animation-delay: 0.4s; }
+        .emoji-row span:nth-child(4) { animation-delay: 0.6s; }
+        .emoji-row span:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.125rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+        }
+
+        .step {
+            background: var(--light);
+            border-radius: 24px;
+            padding: 32px 24px;
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .step:hover {
+            transform: translateY(-8px);
+        }
+
+        .step:nth-child(1) { border-top: 4px solid var(--purple); }
+        .step:nth-child(2) { border-top: 4px solid var(--orange); }
+        .step:nth-child(3) { border-top: 4px solid var(--mint); }
+        .step:nth-child(4) { border-top: 4px solid var(--blue); }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.25rem;
+            margin: 0 auto 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .step:nth-child(1) .step-number { color: var(--purple); }
+        .step:nth-child(2) .step-number { color: var(--orange); }
+        .step:nth-child(3) .step-number { color: var(--mint); }
+        .step:nth-child(4) .step-number { color: var(--blue); }
+
+        .step h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            color: var(--gray);
+            font-size: 0.9375rem;
+        }
+
+        /* Benefits */
+        .benefits {
+            padding: 80px 0;
+            background: linear-gradient(180deg, var(--purple-dark) 0%, var(--purple) 100%);
+            color: var(--white);
+        }
+
+        .benefits .section-title h2 {
+            color: var(--white);
+        }
+
+        .benefits .section-title p {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .benefit {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .benefit h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .benefit p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9375rem;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta h2 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            color: var(--gray);
+            font-size: 1.125rem;
+            margin-bottom: 32px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            background: var(--dark);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 640px) {
+            .signup-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .signup-form input[type="email"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <span class="logo-icon">🚀</span>
+                LaunchPad Kids
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-bg">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="handwritten">Learning by doing!</div>
+                    <h1>Turn Your Classroom Into a <span class="highlight">Real Business Incubator</span></h1>
+                    <p class="hero-subtitle">Students create real businesses, sell to their peers, and learn entrepreneurship through hands-on experience — not textbooks.</p>
+                    <form class="signup-form" action="https://formspree.io/f/mnjjalgv" method="POST">
+                        <input type="email" name="email" placeholder="School or teacher email" required>
+                        <button type="submit">Request Early Access</button>
+                    </form>
+                    <p class="form-note">Perfect for grades 6-12. Curriculum-aligned and teacher-approved.</p>
+                    <div class="emoji-row">
+                        <span>💡</span>
+                        <span>📦</span>
+                        <span>💰</span>
+                        <span>📈</span>
+                        <span>🎉</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <div class="section-title">
+                    <h2>How It Works</h2>
+                    <p>From idea to sales in 4 simple steps</p>
+                </div>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h3>Dream It Up</h3>
+                        <p>Students brainstorm business ideas using guided prompts and learn what makes a viable product.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h3>Build Their Store</h3>
+                        <p>Each student creates their own digital storefront to showcase products or services.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h3>Sell to Peers</h3>
+                        <p>A safe, school-managed marketplace where students buy from and sell to each other.</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <h3>Learn & Grow</h3>
+                        <p>Real feedback, real numbers, real lessons about profit, pricing, and customer service.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Teachers Love It</h2>
+                    <p>More than curriculum — it's transformation</p>
+                </div>
+                <div class="benefits-grid">
+                    <div class="benefit">
+                        <div class="benefit-icon">🎯</div>
+                        <h3>Engagement Skyrockets</h3>
+                        <p>Students are 3x more engaged when learning has real-world stakes. They're running actual businesses!</p>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon">📚</div>
+                        <h3>Curriculum Ready</h3>
+                        <p>Standards-aligned lesson plans, assessments, and teacher guides included. Plug and play.</p>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon">🔒</div>
+                        <h3>Safe & Supervised</h3>
+                        <p>All transactions are school-managed. No real money — just school credits that convert to rewards.</p>
+                    </div>
+                    <div class="benefit">
+                        <div class="benefit-icon">🌟</div>
+                        <h3>Life Skills That Last</h3>
+                        <p>Problem-solving, financial literacy, communication — skills they'll use forever.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Inspire Young Entrepreneurs?</h2>
+                <p>Bring LaunchPad Kids to your school. Limited pilot spots available.</p>
+                <form class="signup-form" action="https://formspree.io/f/mnjjalgv" method="POST">
+                    <input type="email" name="email" placeholder="Your school email" required>
+                    <button type="submit">Get Pilot Access</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 LaunchPad Kids. Empowering the next generation of entrepreneurs.</p>
+        </div>
+    </footer>
+</body>
+</html>
